@@ -1,22 +1,28 @@
-import { useState } from "react";
 import styles from "./PaginationDots.module.css";
 
-const SLIDES = ["Bitcoin overview", "Portfolio breakdown", "Recent activity"];
+interface PaginationDotsProps {
+  count?: number;
+  activeIndex?: number;
+  onSelect?: (index: number) => void;
+}
 
-export function PaginationDots() {
-  const [active, setActive] = useState(1);
-
+export function PaginationDots({
+  count = 4,
+  activeIndex = 0,
+  onSelect,
+}: PaginationDotsProps) {
   return (
-    <div className={styles.root} role="tablist" aria-label="Wallet card views">
-      {SLIDES.map((label, index) => (
+    <div className={styles.root} role="tablist" aria-label="Wallet slides">
+      {Array.from({ length: count }).map((_, i) => (
         <button
-          key={label}
+          key={i}
           type="button"
           role="tab"
-          aria-selected={active === index}
-          aria-label={label}
-          className={`${styles.dot} ${active === index ? styles.dotActive : ""}`}
-          onClick={() => setActive(index)}
+          aria-selected={i === activeIndex}
+          aria-label={`Wallet view ${i + 1}`}
+          className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ""}`}
+          onClick={() => onSelect?.(i)}
+          style={{ border: "none", padding: 0, cursor: "pointer" }}
         />
       ))}
     </div>
