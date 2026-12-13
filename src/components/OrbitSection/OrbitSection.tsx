@@ -38,7 +38,7 @@ export function OrbitSection() {
       <div className={styles.inner}>
         <div className={styles.rows}>
           {current.top.map((icons, i) => (
-            <IconRow key={`top-${viewIndex}-${i}`} icons={icons} rowIndex={i} />
+            <IconRow key={`top-${viewIndex}-${i}`} icons={icons} startIndex={i * 6} />
           ))}
         </div>
 
@@ -58,7 +58,7 @@ export function OrbitSection() {
 
         <div className={styles.rows}>
           {current.bottom.map((icons, i) => (
-            <IconRow key={`bottom-${viewIndex}-${i}`} icons={icons} rowIndex={i + 2} />
+            <IconRow key={`bottom-${viewIndex}-${i}`} icons={icons} startIndex={(i + 2) * 6} />
           ))}
         </div>
       </div>

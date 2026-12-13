@@ -157,7 +157,6 @@ export function App() {
 
         <ToastNotification
           message={toast?.message ?? null}
-          type={toast?.type}
           onClose={() => setToast(null)}
         />
       </div>

@@ -1,8 +1,8 @@
 import {
-  BitcoinMarkIcon,
-  EthereumMarkIcon,
-  SettingsGearIcon,
-  TetherMarkIcon,
+  BitcoinIcon,
+  PolygonMarkIcon,
+  RippleXIcon,
+  SettingsIcon,
   WalletConnectIcon,
 } from "../icons";
 import styles from "./MiniTokenBar.module.css";
@@ -32,25 +32,25 @@ export function MiniTokenBar({ onOpenSwap, onOpenWallet }: MiniTokenBarProps = {
           onClick={onOpenSwap}
           style={{ border: "none", cursor: "pointer" }}
         >
-          <BitcoinMarkIcon size={24} />
+          <BitcoinIcon size={24} />
         </button>
         <button
           type="button"
           className={`${styles.token} ${styles.tokenTeal}`}
-          aria-label="Swap Tether"
+          aria-label="Swap Polygon"
           onClick={onOpenSwap}
           style={{ border: "none", cursor: "pointer" }}
         >
-          <TetherMarkIcon size={24} />
+          <PolygonMarkIcon size={24} />
         </button>
         <button
           type="button"
           className={`${styles.token} ${styles.tokenIndigo}`}
-          aria-label="Swap Ethereum"
+          aria-label="Swap Ripple"
           onClick={onOpenSwap}
           style={{ border: "none", cursor: "pointer" }}
         >
-          <EthereumMarkIcon size={24} />
+          <RippleXIcon size={24} />
         </button>
       </div>
 
@@ -60,7 +60,7 @@ export function MiniTokenBar({ onOpenSwap, onOpenWallet }: MiniTokenBarProps = {
         aria-label="Wallet settings"
         onClick={onOpenWallet}
       >
-        <SettingsGearIcon size={16} />
+        <SettingsIcon size={16} />
       </button>
     </div>
   );

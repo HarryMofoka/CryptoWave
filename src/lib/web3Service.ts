@@ -412,7 +412,7 @@ export function applyFiatOrderToPortfolio(
       history: [
         {
           id: `buy-${Date.now()}`,
-          type: "buy",
+          type: "buy" as const,
           title: `Bought ${token}`,
           status: "Fiat Buy",
           amountUsd: formatUsd(usdAmount),
@@ -441,7 +441,7 @@ export function applyFiatOrderToPortfolio(
     history: [
       {
         id: `sell-${Date.now()}`,
-        type: "sell",
+        type: "sell" as const,
         title: `Sold ${token}`,
         status: "Fiat Sell",
         amountUsd: formatUsd(usdAmount),
