@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import { OrbitNavButton } from "../OrbitSection/OrbitNavButton";
 import { SIGNATURE_EASE } from "../common/motionConfig";
+import { makeDappRowSvg } from "../../lib/localAssets";
 import styles from "./DAppsCard.module.css";
+
+const ROW_1_SVG = makeDappRowSvg("Uniswap V4", "#ff007a");
+const ROW_2_SVG = makeDappRowSvg("Aave Liquidity", "#4d86f7", true);
+const ROW_3_SVG = makeDappRowSvg("Lido Staking", "#00a3ff");
 
 interface DAppsCardProps {
   onOpenDApps?: () => void;
@@ -28,13 +33,13 @@ export function DAppsCard({ onOpenDApps }: DAppsCardProps) {
       <p className={styles.lede}>Take control of your crypto assets fast and secure</p>
 
       <div className={styles.list}>
-        <img src="https://qclay.design/lovable/crypto/row-3.svg" alt="" className={styles.rowImg} />
+        <img src={ROW_3_SVG} alt="" className={styles.rowImg} />
         <img
-          src="https://qclay.design/lovable/crypto/row-2-featured.svg"
+          src={ROW_2_SVG}
           alt=""
           className={`${styles.rowImg} ${styles.rowImgFeatured}`}
         />
-        <img src="https://qclay.design/lovable/crypto/row-1.svg" alt="" className={styles.rowImg2} />
+        <img src={ROW_1_SVG} alt="" className={styles.rowImg2} />
       </div>
     </motion.div>
   );

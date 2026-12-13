@@ -1,31 +1,31 @@
 import { motion } from "framer-motion";
 import { CursorIcon } from "../icons";
 import { SIGNATURE_EASE } from "../common/motionConfig";
+import { makeTokenBadgeSvg } from "../../lib/localAssets";
 import styles from "./SwapCard.module.css";
-
-const base = "https://qclay.design/lovable/crypto/icon";
 
 type IconSize = "sm" | "md" | "lg";
 
 interface SwapIcon {
+  id: string;
   src: string;
   alt: string;
   size: IconSize;
 }
 
 const topRow: SwapIcon[] = [
-  { src: `${base}/protocol-m.svg`, alt: "Protocol", size: "sm" },
-  { src: `${base}/protocol-toxtic.svg`, alt: "toxtic", size: "md" },
-  { src: `${base}/bitcoin.svg`, alt: "Bitcoin", size: "lg" },
-  { src: `${base}/protocol-d.svg`, alt: "Protocol", size: "md" },
-  { src: `${base}/protocol-a.svg`, alt: "Protocol", size: "sm" },
+  { id: "m", src: makeTokenBadgeSvg("M", "#2b3248"), alt: "Maker", size: "sm" },
+  { id: "tx", src: makeTokenBadgeSvg("TX", "#4d86f7"), alt: "Toxtic", size: "md" },
+  { id: "btc", src: makeTokenBadgeSvg("₿", "#f7931a"), alt: "Bitcoin", size: "lg" },
+  { id: "d", src: makeTokenBadgeSvg("D", "#6f42c1"), alt: "Dai", size: "md" },
+  { id: "a", src: makeTokenBadgeSvg("A", "#b6509e"), alt: "Aave", size: "sm" },
 ];
 
 const bottomRow: SwapIcon[] = [
-  { src: `${base}/optimism.svg`, alt: "Optimism", size: "md" },
-  { src: `${base}/tether.svg`, alt: "Tether", size: "md" },
-  { src: `${base}/ethereum.svg`, alt: "Ethereum", size: "md" },
-  { src: `${base}/ripple-x.svg`, alt: "Ripple", size: "md" },
+  { id: "op", src: makeTokenBadgeSvg("OP", "#ff0420"), alt: "Optimism", size: "md" },
+  { id: "usdt", src: makeTokenBadgeSvg("₮", "#26a17b"), alt: "Tether", size: "md" },
+  { id: "eth", src: makeTokenBadgeSvg("Ξ", "#627eea"), alt: "Ethereum", size: "md" },
+  { id: "xrp", src: makeTokenBadgeSvg("X", "#23292f"), alt: "Ripple", size: "md" },
 ];
 
 interface SwapCardProps {

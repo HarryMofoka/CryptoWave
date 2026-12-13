@@ -1,3 +1,5 @@
+import { makeTokenBadgeSvg } from "../../lib/localAssets";
+
 export interface ProtocolIcon {
   src: string;
   alt: string;
@@ -7,41 +9,39 @@ export interface ProtocolIcon {
   offsetY?: number;
 }
 
-const base = "https://qclay.design/lovable/crypto/icon";
-
-// 22 unique protocol icons, each used exactly once across the 4 rows.
+// 22 unique self-hosted protocol icons across the 4 orbital rows.
 export const topRows: ProtocolIcon[][] = [
   [
-    { src: `${base}/protocol-b.svg`, alt: "Protocol", size: 50, offsetY: 15 },
-    { src: `${base}/protocol-h.svg`, alt: "Protocol", size: 60, offsetY: 3 },
-    { src: `${base}/bitcoin.svg`, alt: "Bitcoin", size: 100, offsetY: -15 },
-    { src: `${base}/protocol-d.svg`, alt: "Protocol", size: 60, offsetY: 3 },
-    { src: `${base}/ripple-x.svg`, alt: "Ripple", size: 50, offsetY: 15 },
+    { src: makeTokenBadgeSvg("B", "#2b3248"), alt: "Balancer", size: 50, offsetY: 15 },
+    { src: makeTokenBadgeSvg("H", "#3949ab"), alt: "Helium", size: 60, offsetY: 3 },
+    { src: makeTokenBadgeSvg("₿", "#f7931a"), alt: "Bitcoin", size: 100, offsetY: -15 },
+    { src: makeTokenBadgeSvg("D", "#5c6bc0"), alt: "dYdX", size: 60, offsetY: 3 },
+    { src: makeTokenBadgeSvg("X", "#23292f"), alt: "Ripple", size: 50, offsetY: 15 },
   ],
   [
-    { src: `${base}/protocol-c.svg`, alt: "Protocol", size: 60, offsetY: 12 },
-    { src: `${base}/optimism.svg`, alt: "Optimism", size: 68, offsetY: 0 },
-    { src: `${base}/tether.svg`, alt: "Tether", size: 68, offsetY: -6 },
-    { src: `${base}/ethereum.svg`, alt: "Ethereum", size: 68, offsetY: -6 },
-    { src: `${base}/protocol-a.svg`, alt: "Protocol", size: 68, offsetY: 0 },
-    { src: `${base}/protocol-l.svg`, alt: "Protocol", size: 50, offsetY: 15 },
+    { src: makeTokenBadgeSvg("C", "#00acc1"), alt: "Compound", size: 60, offsetY: 12 },
+    { src: makeTokenBadgeSvg("OP", "#ff0420"), alt: "Optimism", size: 68, offsetY: 0 },
+    { src: makeTokenBadgeSvg("₮", "#26a17b"), alt: "Tether", size: 68, offsetY: -6 },
+    { src: makeTokenBadgeSvg("Ξ", "#627eea"), alt: "Ethereum", size: 68, offsetY: -6 },
+    { src: makeTokenBadgeSvg("A", "#b6509e"), alt: "Aave", size: 68, offsetY: 0 },
+    { src: makeTokenBadgeSvg("L", "#00a3ff"), alt: "Lido", size: 50, offsetY: 15 },
   ],
 ];
 
 export const bottomRows: ProtocolIcon[][] = [
   [
-    { src: `${base}/protocol-k.svg`, alt: "Protocol", size: 50, offsetY: -9 },
-    { src: `${base}/uniswap.svg`, alt: "Uniswap", size: 68, offsetY: 0 },
-    { src: `${base}/bnb.svg`, alt: "BNB", size: 68, offsetY: 6 },
-    { src: `${base}/qtum.svg`, alt: "Protocol", size: 68, offsetY: 6 },
-    { src: `${base}/protocol-j.svg`, alt: "Protocol", size: 68, offsetY: 0 },
-    { src: `${base}/protocol-f.svg`, alt: "Protocol", size: 50, offsetY: -9 },
+    { src: makeTokenBadgeSvg("K", "#43a047"), alt: "Kyber", size: 50, offsetY: -9 },
+    { src: makeTokenBadgeSvg("U", "#ff007a"), alt: "Uniswap", size: 68, offsetY: 0 },
+    { src: makeTokenBadgeSvg("BNB", "#f3ba2f", "#141414"), alt: "BNB", size: 68, offsetY: 6 },
+    { src: makeTokenBadgeSvg("Q", "#2e9ad0"), alt: "Qtum", size: 68, offsetY: 6 },
+    { src: makeTokenBadgeSvg("J", "#5e35b1"), alt: "Jupiter", size: 68, offsetY: 0 },
+    { src: makeTokenBadgeSvg("F", "#1e88e5"), alt: "Fantom", size: 50, offsetY: -9 },
   ],
   [
-    { src: `${base}/protocol-i.svg`, alt: "Protocol", size: 50, offsetY: -15 },
-    { src: `${base}/protocol-e.svg`, alt: "Protocol", size: 60, offsetY: -3 },
-    { src: `${base}/metamask.svg`, alt: "MetaMask", size: 100, offsetY: 15 },
-    { src: `${base}/solana.svg`, alt: "Solana", size: 60, offsetY: -3 },
-    { src: `${base}/protocol-g.svg`, alt: "Protocol", size: 50, offsetY: -15 },
+    { src: makeTokenBadgeSvg("I", "#00897b"), alt: "Injective", size: 50, offsetY: -15 },
+    { src: makeTokenBadgeSvg("E", "#8e24aa"), alt: "ENS", size: 60, offsetY: -3 },
+    { src: makeTokenBadgeSvg("MM", "#f6851b"), alt: "MetaMask", size: 100, offsetY: 15 },
+    { src: makeTokenBadgeSvg("◎", "#14f195", "#0b0d14"), alt: "Solana", size: 60, offsetY: -3 },
+    { src: makeTokenBadgeSvg("G", "#3949ab"), alt: "The Graph", size: 50, offsetY: -15 },
   ],
 ];

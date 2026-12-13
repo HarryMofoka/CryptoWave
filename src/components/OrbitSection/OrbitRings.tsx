@@ -1,13 +1,14 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-const backImg = "https://qclay.design/lovable/crypto/Ellipse%20403.png";
-const backImg1 = "https://qclay.design/lovable/crypto/Ellipse%20401.png";
-const backImg2 = "https://qclay.design/lovable/crypto/Ellipse%20400.png";
-const backImg3 = "https://qclay.design/lovable/crypto/Ellipse%20398.png";
-const backRight = "https://qclay.design/lovable/crypto/Ellipse%20399.png";
-const backLeft = "https://qclay.design/lovable/crypto/Ellipse%20396.png";
-const triangleLeft = "https://qclay.design/lovable/crypto/Polygon%203.png";
-const triangleRight = "https://qclay.design/lovable/crypto/Polygon%204.png";
+import { makeOrbitRingSvg, makeOrbitTriangleSvg } from "../../lib/localAssets";
+const backImg = makeOrbitRingSvg("#4d86f7", 0.28);
+const backImg1 = makeOrbitRingSvg("#ffffff", 0.16);
+const backImg2 = makeOrbitRingSvg("#ec6237", 0.22);
+const backImg3 = makeOrbitRingSvg("#4d86f7", 0.18);
+const backRight = makeOrbitRingSvg("#4d86f7", 0.14);
+const backLeft = makeOrbitRingSvg("#ec6237", 0.14);
+const triangleLeft = makeOrbitTriangleSvg("left");
+const triangleRight = makeOrbitTriangleSvg("right");
 import { SIGNATURE_EASE } from "../common/motionConfig";
 import styles from "./OrbitRings.module.css";
 

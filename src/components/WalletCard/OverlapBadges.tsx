@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { BitcoinGlyphIcon, RippleXGlyphIcon } from "../icons";
 import styles from "./OverlapBadges.module.css";
-const backgroundImage = "https://qclay.design/lovable/crypto/Div%20%5BAppFeatures_integrationLogoBox__8xiIH%5D.png";
+import { LOCAL_INTEGRATION_BOX_SVG as backgroundImage } from "../../lib/localAssets";
 
 export function OverlapBadges({ delay = 0 }: { delay?: number }) {
     const coinDuration = 0.4;

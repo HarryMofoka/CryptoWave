@@ -1,4 +1,4 @@
-const avatarUrl = "https://qclay.design/lovable/crypto/avatar.png";
+import { LOCAL_AVATAR_SVG as avatarUrl } from "../../lib/localAssets";
 import { ArrowRightIcon, CubeIcon, ChatBubbleIcon } from "../icons";
 import { SquiggleConnectorIcon } from "../FeatureSection/SquiggleConnectorIcon";
 import { WordReveal } from "../common/motion";

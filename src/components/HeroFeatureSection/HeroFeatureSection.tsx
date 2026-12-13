@@ -6,7 +6,7 @@ import { MenuBarsBadgeIcon } from "../icons";
 import { HeroCopy } from "../HeroSection/HeroCopy";
 import { FloatingIcons } from "../FeatureSection/FloatingIcons";
 import { PromoCard } from "../FeatureSection/PromoCard";
-const stars = "https://qclay.design/lovable/crypto/1.png";
+import { LOCAL_STARS_SVG as stars } from "../../lib/localAssets";
 import type { ActivityRecord } from "../../lib/web3Service";
 import styles from "./HeroFeatureSection.module.css";
 
