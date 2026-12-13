@@ -1,25 +1,28 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { LogoMark } from "./icons";
+import { subscribeNewsletterEmail } from "../lib/web3Service";
 import styles from "./Footer.module.css";
 
 interface FooterProps {
-  onSubscribe?: (email: string) => void;
+  onShowToast?: (msg: string, type?: "success" | "info") => void;
+  onOpenWalletModal?: () => void;
+  onOpenAuditModal?: () => void;
 }
 
-export default function Footer({ onSubscribe }: FooterProps) {
+export function Footer({ onShowToast, onOpenWalletModal, onOpenAuditModal }: FooterProps) {
   const year = new Date().getFullYear();
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
-    if (onSubscribe) onSubscribe(email);
-    setTimeout(() => {
+    const result = subscribeNewsletterEmail(email);
+    setStatusMessage(result.message);
+    onShowToast?.(result.message, result.ok ? "success" : "info");
+    if (result.ok) {
       setEmail("");
-    }, 2500);
+    }
   };
 
   const scrollToTop = () => {
@@ -27,7 +30,7 @@ export default function Footer({ onSubscribe }: FooterProps) {
   };
 
   return (
-    <footer className={styles.root}>
+    <footer id="contact" className={styles.root}>
       <div className={styles.glow} />
 
       <div className={styles.container}>
@@ -39,7 +42,8 @@ export default function Footer({ onSubscribe }: FooterProps) {
               <span className={styles.brandTitle}>CryptoWave</span>
             </a>
             <p className={styles.brandDesc}>
-              Leading decentralized self-custody platform. Empowering instant cross-chain swaps, encrypted cloud vaults, and Web3 ecosystem access.
+              Non-custodial Web3 wallet prototype &amp; interactive sandbox for multi-chain swaps,
+              dApp discovery, and runtime security checks.
             </p>
           </div>
 
@@ -49,9 +53,35 @@ export default function Footer({ onSubscribe }: FooterProps) {
             <ul className={styles.linkList}>
               <li><a href="#top" className={styles.linkItem}>Home Overview</a></li>
               <li><a href="#digital-assets" className={styles.linkItem}>Digital Assets</a></li>
-              <li><a href="#create-wallet" className={styles.linkItem}>Create Wallet</a></li>
+              <li>
+                <a
+                  href="#create-wallet"
+                  className={styles.linkItem}
+                  onClick={(e) => {
+                    if (onOpenWalletModal) {
+                      e.preventDefault();
+                      onOpenWalletModal();
+                    }
+                  }}
+                >
+                  Create Wallet
+                </a>
+              </li>
               <li><a href="#fiat-exchange" className={styles.linkItem}>Cross-Chain Swap</a></li>
-              <li><a href="#security" className={styles.linkItem}>Smart Contract Audits</a></li>
+              <li>
+                <a
+                  href="#security"
+                  className={styles.linkItem}
+                  onClick={(e) => {
+                    if (onOpenAuditModal) {
+                      e.preventDefault();
+                      onOpenAuditModal();
+                    }
+                  }}
+                >
+                  Runtime Security Audit
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -59,10 +89,19 @@ export default function Footer({ onSubscribe }: FooterProps) {
           <div>
             <h4 className={styles.colHeading}>Resources</h4>
             <ul className={styles.linkList}>
-              <li><a href="https://github.com/HarryMofoka/CryptoWave" target="_blank" rel="noreferrer" className={styles.linkItem}>Developer SDK & APIs</a></li>
-              <li><a href="#security" className={styles.linkItem}>AES-256 Vault Backup</a></li>
-              <li><a href="#security" className={styles.linkItem}>Security Bug Bounty</a></li>
-              <li><a href="#top" className={styles.linkItem}>Protocol Documentation</a></li>
+              <li>
+                <a
+                  href="https://github.com/HarryMofoka/CryptoWave"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.linkItem}
+                >
+                  GitHub Repository
+                </a>
+              </li>
+              <li><a href="/about" className={styles.linkItem}>About CryptoWave</a></li>
+              <li><a href="#security" className={styles.linkItem}>Security Architecture</a></li>
+              <li><a href="#top" className={styles.linkItem}>Protocol Overview</a></li>
             </ul>
           </div>
 
@@ -70,14 +109,15 @@ export default function Footer({ onSubscribe }: FooterProps) {
           <div>
             <h4 className={styles.colHeading}>Stay Informed</h4>
             <p className={styles.newsletterDesc}>
-              Subscribe to weekly Web3 market analysis and protocol releases.
+              Subscribe to Web3 protocol updates (stored locally in sandbox mode).
             </p>
 
-            <form onSubmit={handleSubmit} className={styles.subscribeForm}>
+            <form onSubmit={handleSubmit} className={styles.subscribeForm} noValidate>
               <div className={styles.inputGroup}>
                 <input
                   type="email"
                   placeholder="Enter your email"
+                  aria-label="Email address for newsletter"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className={styles.emailInput}
@@ -91,9 +131,9 @@ export default function Footer({ onSubscribe }: FooterProps) {
                   Join
                 </motion.button>
               </div>
-              {subscribed && (
-                <span className={styles.subscribedNotice}>
-                  ✓ Subscribed to CryptoWave Alpha
+              {statusMessage && (
+                <span className={styles.subscribedNotice} role="status">
+                  {statusMessage}
                 </span>
               )}
             </form>
@@ -105,12 +145,12 @@ export default function Footer({ onSubscribe }: FooterProps) {
         {/* Bottom Bar */}
         <div className={styles.bottomBar}>
           <div>
-            &copy; {year} CryptoWave. Self-Custody Multi-Chain Platform. All rights reserved.
+            &copy; {year} CryptoWave. Non-Custodial Web3 Prototype. All rights reserved.
           </div>
 
           <div className={styles.legalLinks}>
-            <a href="#privacy" className={styles.legalLink}>Privacy Policy</a>
-            <a href="#terms" className={styles.legalLink}>Terms of Service</a>
+            <a href="/about#privacy" className={styles.legalLink}>Privacy Policy</a>
+            <a href="/about#terms" className={styles.legalLink}>Terms of Service</a>
             <a href="#security" className={styles.legalLink}>Security Disclosure</a>
 
             <motion.button
@@ -129,3 +169,5 @@ export default function Footer({ onSubscribe }: FooterProps) {
     </footer>
   );
 }
+
+export default Footer;

@@ -1,114 +1,115 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SafeBrowserIcon } from "../../icons";
+import {
+  runDynamicSecurityAudit,
+  type SecurityAuditReport,
+  type WalletSession,
+} from "../../../lib/web3Service";
 import styles from "./SecurityAuditModal.module.css";
 
 interface SecurityAuditModalProps {
   isOpen: boolean;
   onClose: () => void;
+  walletSession: WalletSession | null;
 }
 
-const AUDIT_STEPS = [
-  "Auditing AES-256 Cloud Vault Keys...",
-  "Scanning Smart Contract Permissions...",
-  "Verifying Zero-Knowledge Proof Shields...",
-  "Checking Multi-Sig Signatures...",
-  "Audit Complete: 100% Secure & Compliant",
-];
-
-export function SecurityAuditModal({ isOpen, onClose }: SecurityAuditModalProps) {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [isDone, setIsDone] = useState(false);
+export function SecurityAuditModal({
+  isOpen,
+  onClose,
+  walletSession,
+}: SecurityAuditModalProps) {
+  const [report, setReport] = useState<SecurityAuditReport | null>(null);
 
   useEffect(() => {
-    if (!isOpen) {
-      setCurrentStep(0);
-      setIsDone(false);
-      return;
-    }
-    const interval = setInterval(() => {
-      setCurrentStep((prev) => {
-        if (prev < AUDIT_STEPS.length - 1) {
-          return prev + 1;
-        } else {
-          setIsDone(true);
-          clearInterval(interval);
-          return prev;
-        }
-      });
-    }, 700);
-    return () => clearInterval(interval);
-  }, [isOpen]);
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    const timer = window.setTimeout(() => {
+      setReport(runDynamicSecurityAudit(walletSession));
+    }, 450);
+
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, onClose, walletSession]);
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className={styles.backdrop}>
+        <div
+          className={styles.overlay}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="audit-modal-title"
+        >
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className={styles.overlay}
-          />
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ type: "spring", stiffness: 350, damping: 28 }}
             className={styles.modal}
+            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.92, y: 20 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className={styles.header}>
-              <div className={styles.headerTitleWrap}>
-                <div className={styles.headerIcon}>
-                  <SafeBrowserIcon size={22} />
-                </div>
-                <div>
-                  <h3 className={styles.title}>Security Diagnostics</h3>
-                  <span className={styles.subtitle}>On-Chain Contract & Vault Audit</span>
-                </div>
-              </div>
-              <button type="button" onClick={onClose} className={styles.closeBtn}>
-                &times;
+              <h3 id="audit-modal-title" className={styles.title}>
+                Runtime Security Audit
+              </h3>
+              <button
+                type="button"
+                className={styles.closeBtn}
+                onClick={onClose}
+                aria-label="Close security audit dialog"
+              >
+                ✕
               </button>
             </div>
 
-            <div className={styles.scoreCard}>
-              <div className={styles.scoreNumber}>
-                {isDone ? "100 / 100" : `${Math.round(((currentStep + 1) / AUDIT_STEPS.length) * 100)}%`}
+            {!report ? (
+              <div className={styles.scanningBox}>
+                <div className={styles.spinner} />
+                <p className={styles.scanText}>Inspecting browser context &amp; wallet posture...</p>
+                <span className={styles.scanSub}>
+                  Checking TLS transport, EIP-1193 signer binding, and slippage guards
+                </span>
               </div>
-              <div className={styles.scoreStatus}>
-                {isDone ? "Shield Status: Fully Protected" : "Running Deep Security Inspection..."}
+            ) : (
+              <div className={styles.results}>
+                <div className={styles.scoreBadge}>
+                  <span className={styles.scoreNumber}>{report.score}/100</span>
+                  <span className={styles.scoreLabel}>
+                    Security Posture Grade {report.grade}
+                  </span>
+                </div>
+
+                <div className={styles.checkList}>
+                  {report.checks.map((check) => (
+                    <div key={check.id} className={styles.checkItem}>
+                      <span className={styles.checkIcon}>{check.passed ? "✅" : "⚠️"}</span>
+                      <div>
+                        <div>{check.label}</div>
+                        <div style={{ fontSize: "0.78rem", opacity: 0.72 }}>{check.detail}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className={styles.rescanBtn}
+                  onClick={() => setReport(runDynamicSecurityAudit(walletSession))}
+                >
+                  Re-run Runtime Check
+                </button>
               </div>
-            </div>
-
-            <div className={styles.stepList}>
-              {AUDIT_STEPS.map((stepText, idx) => {
-                const isPassed = idx <= currentStep;
-                return (
-                  <div
-                    key={stepText}
-                    className={`${styles.stepItem} ${isPassed ? styles.stepActive : ""}`}
-                  >
-                    <span className={`${styles.stepBadge} ${isPassed ? styles.stepBadgePassed : ""}`}>
-                      {isPassed ? "✓" : idx + 1}
-                    </span>
-                    <span>{stepText}</span>
-                  </div>
-                );
-              })}
-            </div>
-
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={onClose}
-              className={styles.actionBtn}
-            >
-              {isDone ? "Close Security Report" : "Inspecting Vault..."}
-            </motion.button>
+            )}
           </motion.div>
         </div>
       )}

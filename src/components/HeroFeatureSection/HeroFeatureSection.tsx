@@ -7,11 +7,15 @@ import { HeroCopy } from "../HeroSection/HeroCopy";
 import { FloatingIcons } from "../FeatureSection/FloatingIcons";
 import { PromoCard } from "../FeatureSection/PromoCard";
 const stars = "https://qclay.design/lovable/crypto/1.png";
+import type { ActivityRecord } from "../../lib/web3Service";
 import styles from "./HeroFeatureSection.module.css";
 
 interface HeroFeatureSectionProps {
   onOpenWalletModal?: () => void;
   connectedAddress?: string | null;
+  walletBalance?: string;
+  secondaryBalance?: string;
+  recentActivity?: ActivityRecord[];
   onOpenSwapModal?: () => void;
   onOpenAuditModal?: () => void;
   onOpenDAppsModal?: () => void;
@@ -20,6 +24,9 @@ interface HeroFeatureSectionProps {
 export function HeroFeatureSection({
   onOpenWalletModal,
   connectedAddress,
+  walletBalance,
+  secondaryBalance,
+  recentActivity,
   onOpenSwapModal,
   onOpenAuditModal,
   onOpenDAppsModal,
@@ -37,7 +44,13 @@ export function HeroFeatureSection({
             <HeroCopy onOpenWalletModal={onOpenWalletModal} />
           </div>
           <div className={styles.heroCardColumn}>
-            <WalletCard onOpenSwap={onOpenSwapModal} onOpenWallet={onOpenWalletModal} />
+            <WalletCard
+              balance={walletBalance}
+              address={connectedAddress ?? undefined}
+              recentActivity={recentActivity}
+              onOpenSwap={onOpenSwapModal}
+              onOpenWallet={onOpenWalletModal}
+            />
           </div>
         </div>
       </div>
@@ -62,9 +75,10 @@ export function HeroFeatureSection({
 
           <div className={styles.featureCardColumn}>
             <WalletCard
-              balance="00.0495"
+              balance={secondaryBalance ?? "00.0495"}
               showCursor
-              address="03x01 89xu2 .. 16x94 x893q"
+              address={connectedAddress ?? "0x71C7...9A21 (Sandbox)"}
+              recentActivity={recentActivity}
               actionIcon={<MenuBarsBadgeIcon size={44} />}
               actionLabel="Menu"
               actionButtonSize="clamp(40px, 3.4vw, 44px)"

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import type { ActivityRecord } from "../../lib/web3Service";
 import { BalanceCard } from "./BalanceCard";
 import { CardStageBackground } from "./CardStageBackground";
 import { CardStarField } from "./CardStarField";
@@ -12,6 +13,7 @@ interface WalletCardProps {
   balance?: string;
   showCursor?: boolean;
   address?: string;
+  recentActivity?: ActivityRecord[];
   actionIcon?: ReactNode;
   actionLabel?: string;
   actionButtonSize?: string;
@@ -67,6 +69,7 @@ export function WalletCard({
   balance,
   showCursor,
   address,
+  recentActivity,
   actionIcon,
   actionLabel,
   actionButtonSize,
@@ -80,6 +83,7 @@ export function WalletCard({
   onOpenWallet,
 }: WalletCardProps = {}) {
   const timing = useRevealTiming({ showHeader, showStageBackground });
+  const [activeSlide, setActiveSlide] = useState(0);
 
   return (
     <motion.div
@@ -92,7 +96,14 @@ export function WalletCard({
     >
       <CardStarField delay={timing.starsDelay} />
       {showStageBackground && <CardStageBackground delay={timing.stageBgDelay} />}
-      {showHeader && <WalletCardHeader delay={timing.headerDelay} />}
+      {showHeader && (
+        <WalletCardHeader
+          delay={timing.headerDelay}
+          address={address}
+          onOpenWallet={onOpenWallet}
+          onOpenSwap={onOpenSwap}
+        />
+      )}
 
       <div className={`${styles.stage} ${!showHeader ? styles.stageCompact : ""}`}>
         <motion.div
@@ -102,7 +113,7 @@ export function WalletCard({
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: timing.miniBarDuration, ease: SMOOTH_EASE, delay: timing.miniBarDelay }}
         >
-          <MiniTokenBar />
+          <MiniTokenBar onOpenSwap={onOpenSwap} onOpenWallet={onOpenWallet} />
         </motion.div>
         <motion.div
           style={{ transformOrigin: "top", width: "100%" }}
@@ -115,6 +126,7 @@ export function WalletCard({
             balance={balance}
             showCursor={showCursor}
             address={address}
+            recentActivity={recentActivity}
             actionIcon={actionIcon}
             actionLabel={actionLabel}
             actionButtonSize={actionButtonSize}
@@ -128,7 +140,9 @@ export function WalletCard({
         </motion.div>
       </div>
 
-      {showPagination && <PaginationDots />}
+      {showPagination && (
+        <PaginationDots activeIndex={activeSlide} onSelect={setActiveSlide} />
+      )}
     </motion.div>
   );
 }

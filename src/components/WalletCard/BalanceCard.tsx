@@ -1,15 +1,17 @@
 import type { CSSProperties, ReactNode } from "react";
+import type { ActivityRecord } from "../../lib/web3Service";
 import { RippleXIcon } from "../icons";
 import { EllipseGlow } from "./EllipseGlow";
 import { OverlapBadges } from "./OverlapBadges";
 import { TransactionRow } from "./TransactionRow";
-import { transactions } from "./data";
+import { transactions, type Transaction } from "./data";
 import styles from "./BalanceCard.module.css";
 
 interface BalanceCardProps {
   balance?: string;
   showCursor?: boolean;
   address?: string;
+  recentActivity?: ActivityRecord[];
   actionIcon?: ReactNode;
   actionLabel?: string;
   actionButtonSize?: string;
@@ -22,9 +24,10 @@ interface BalanceCardProps {
 }
 
 export function BalanceCard({
-  balance = "0.00578",
+  balance = "0.04500",
   showCursor = false,
-  address = "0x417 57Zx9 .. 46qx8 x0879",
+  address = "0x71C7...9A21 (Sandbox)",
+  recentActivity = [],
   actionIcon,
   actionLabel = "Swap",
   actionButtonSize,
@@ -35,6 +38,14 @@ export function BalanceCard({
   onOpenSwap,
   onOpenWallet,
 }: BalanceCardProps) {
+  const dynamicRows: Transaction[] = recentActivity.slice(0, 2).map((item) => ({
+    id: item.id,
+    icon: <RippleXIcon size={40} />,
+    name: item.title,
+    status: item.status,
+    amount: item.amountUsd,
+  }));
+  const displayTransactions = [...dynamicRows, ...transactions].slice(0, 4);
   const handleAction = () => {
     if (actionLabel.toLowerCase().includes("menu") || actionLabel.toLowerCase().includes("wallet")) {
       if (onOpenWallet) onOpenWallet();
@@ -71,7 +82,7 @@ export function BalanceCard({
       </div>
 
       <ul className={styles.list}>
-        {transactions.map((tx) => (
+        {displayTransactions.map((tx) => (
           <TransactionRow key={tx.id} tx={tx} />
         ))}
       </ul>
